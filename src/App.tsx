@@ -35,7 +35,7 @@ function App() {
           onToggle={toggleIngredient}
         />
 
-        <RecipeGrid recipes={recipes} selectedCount={selected.length} />
+        <RecipeGrid recipes={recipes} selected={selected} />
       </div>
     </div>
   );
