@@ -3,7 +3,7 @@ export type Ingredient = {
   items: string[];
 };
 
-export const INGREDIENTS: Ingredient[] = [
+export const Ingredient: Ingredient[] = [
   {
     title: "Meat",
     items: ["chicken", "pork", "beef"],
@@ -19,7 +19,7 @@ export const INGREDIENTS: Ingredient[] = [
       "cabbage",
       "corn",
       "ginger",
-      "green papaya",
+      "papaya",
     ],
   },
   {

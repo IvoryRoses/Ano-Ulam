@@ -1,5 +1,6 @@
 export interface Meal {
-  idMeal: string;
-  strMeal: string;
-  strMealThumb: string;
+  id: number;
+  name: string;
+  ingredients: string[];
+  image: string;
 }
