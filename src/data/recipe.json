@@ -1,0 +1,144 @@
+[
+  {
+    "id": 1,
+    "name": "Chicken Adobo",
+    "ingredients": [
+      "chicken",
+      "soy sauce",
+      "vinegar",
+      "garlic",
+      "bay leaves",
+      "black pepper"
+    ],
+    "image": ""
+  },
+  {
+    "id": 2,
+    "name": "Pork Adobo",
+    "ingredients": [
+      "pork",
+      "soy sauce",
+      "vinegar",
+      "garlic",
+      "bay leaves",
+      "black pepper"
+    ],
+    "image": ""
+  },
+  {
+    "id": 3,
+    "name": "Pork Sinigang",
+    "ingredients": [
+      "pork",
+      "tamarind",
+      "tomato",
+      "onion",
+      "radish",
+      "okra",
+      "kangkong"
+    ],
+    "image": ""
+  },
+  {
+    "id": 4,
+    "name": "Pork Nilaga",
+    "ingredients": ["pork", "potato", "corn", "cabbage", "peppercorn", "onion"],
+    "image": ""
+  },
+  {
+    "id": 5,
+    "name": "Chicken Tinola",
+    "ingredients": [
+      "chicken",
+      "ginger",
+      "garlic",
+      "onion",
+      "green papaya",
+      "chili leaves"
+    ],
+    "image": ""
+  },
+  {
+    "id": 6,
+    "name": "Bistek Tagalog",
+    "ingredients": ["beef", "soy sauce", "calamansi", "onion", "black pepper"],
+    "image": ""
+  },
+  {
+    "id": 7,
+    "name": "Kare-Kare",
+    "ingredients": [
+      "oxtail",
+      "peanut butter",
+      "eggplant",
+      "string beans",
+      "banana blossom",
+      "shrimp paste"
+    ],
+    "image": ""
+  },
+  {
+    "id": 8,
+    "name": "Bulalo",
+    "ingredients": [
+      "beef shank",
+      "corn",
+      "cabbage",
+      "potato",
+      "peppercorn",
+      "onion"
+    ],
+    "image": ""
+  },
+  {
+    "id": 9,
+    "name": "Arroz Caldo",
+    "ingredients": [
+      "chicken",
+      "rice",
+      "ginger",
+      "garlic",
+      "onion",
+      "fish sauce"
+    ],
+    "image": ""
+  },
+  {
+    "id": 10,
+    "name": "Menudo",
+    "ingredients": [
+      "pork",
+      "liver",
+      "tomato sauce",
+      "potato",
+      "carrot",
+      "bell pepper"
+    ],
+    "image": ""
+  },
+  {
+    "id": 11,
+    "name": "Afritada",
+    "ingredients": [
+      "chicken",
+      "tomato sauce",
+      "potato",
+      "carrot",
+      "bell pepper"
+    ],
+    "image": ""
+  },
+  {
+    "id": 12,
+    "name": "Mechado",
+    "ingredients": [
+      "beef",
+      "tomato sauce",
+      "potato",
+      "carrot",
+      "soy sauce",
+      "calamansi"
+    ],
+    "image": ""
+  }
+]
