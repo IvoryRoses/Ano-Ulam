@@ -1,3 +1,4 @@
+import { useState, useRef } from "react";
 import type { Ingredient } from "../data/ingredient";
 
 type Props = {
@@ -11,35 +12,107 @@ export default function IngredientGrid({
   selected,
   onToggle,
 }: Props) {
+  const [activeCategory, setActiveCategory] = useState<string>("All");
+
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const isDown = useRef(false);
+  const startX = useRef(0);
+  const scrollLeft = useRef(0);
+
+  const onMouseDown = (e: React.MouseEvent) => {
+    isDown.current = true;
+    startX.current = e.pageX;
+    scrollLeft.current = scrollRef.current!.scrollLeft;
+  };
+
+  const onMouseLeave = () => {
+    isDown.current = false;
+  };
+
+  const onMouseUp = () => {
+    isDown.current = false;
+  };
+
+  const onMouseMove = (e: React.MouseEvent) => {
+    if (!isDown.current) return;
+    e.preventDefault();
+
+    const x = e.pageX;
+    const walk = (x - startX.current) * 1.5; // scroll speed
+    scrollRef.current!.scrollLeft = scrollLeft.current - walk;
+  };
+
   return (
     <>
-      {categories.map((category) => (
-        <div key={category.title} className="mb-4 sm:mb-6">
-          <h2 className="mb-3 text-lg font-semibold text-gray-700">
+      {/* 🔹 TOP CATEGORY FILTER */}
+      <div
+        className="scrollbar-hide sticky top-0 z-10 mb-4 flex gap-2 overflow-x-auto bg-white py-2 active:cursor-grabbing"
+        ref={scrollRef}
+        onMouseDown={onMouseDown}
+        onMouseLeave={onMouseLeave}
+        onMouseUp={onMouseUp}
+        onMouseMove={onMouseMove}
+      >
+        <button
+          onClick={() => setActiveCategory("All")}
+          className={`whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium ${
+            activeCategory === "All"
+              ? "bg-blue-600 text-white"
+              : "hover:bg-gray-100"
+          }`}
+        >
+          All
+        </button>
+
+        {categories.map((category) => (
+          <button
+            key={category.title}
+            onClick={() => setActiveCategory(category.title)}
+            className={`whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium ${
+              activeCategory === category.title
+                ? "bg-blue-600 text-white"
+                : "hover:bg-gray-100"
+            }`}
+          >
             {category.title}
-          </h2>
-          <div className="grid grid-cols-4 gap-2 sm:grid-cols-3 sm:gap-4 md:grid-cols-4">
-            {category.items.map((ingredient) => (
-              <label
-                key={ingredient}
-                className={`flex cursor-pointer items-center gap-1 rounded-md border px-2 py-1.5 text-sm sm:gap-2 sm:rounded-lg sm:px-3 sm:py-2 sm:text-base ${
-                  selected.includes(ingredient)
-                    ? "border-blue-600 bg-blue-600 text-white"
-                    : "bg-white hover:bg-gray-50"
-                }`}
-              >
-                <input
-                  type="checkbox"
-                  checked={selected.includes(ingredient)}
-                  onChange={() => onToggle(ingredient)}
-                  className="hidden"
-                />
-                <span className="capitalize">{ingredient}</span>
-              </label>
-            ))}
+          </button>
+        ))}
+      </div>
+
+      {/* 🔹 FILTERED CATEGORY SECTIONS */}
+      {categories
+        .filter(
+          (category) =>
+            activeCategory === "All" || category.title === activeCategory,
+        )
+        .map((category) => (
+          <div key={category.title} className="mb-4 sm:mb-6">
+            <h2 className="mb-3 text-lg font-semibold text-gray-700">
+              {category.title}
+            </h2>
+
+            <div className="grid grid-cols-4 gap-2 sm:grid-cols-3 sm:gap-4 md:grid-cols-4">
+              {category.items.map((ingredient) => (
+                <label
+                  key={ingredient}
+                  className={`flex cursor-pointer items-center gap-1 rounded-md border px-2 py-1.5 text-sm sm:gap-2 sm:rounded-lg sm:px-3 sm:py-2 sm:text-base ${
+                    selected.includes(ingredient)
+                      ? "border-blue-600 bg-blue-600 text-white"
+                      : "bg-white hover:bg-gray-50"
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={selected.includes(ingredient)}
+                    onChange={() => onToggle(ingredient)}
+                    className="hidden"
+                  />
+                  <span className="capitalize">{ingredient}</span>
+                </label>
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
     </>
   );
 }

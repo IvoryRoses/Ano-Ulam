@@ -51,7 +51,7 @@ export default function RecipeCard({ meal, selected }: Props) {
               Watch on YouTube
             </a>
             <div
-              className="absolue left-1/2 z-20 mb-2 hidden h-36 w-60 -translate-x-1/2 overflow-hidden rounded-lg border bg-white shadow-lg group-hover:block"
+              className="absolute left-1/2 z-20 mb-2 hidden h-36 w-48 max-w-sm -translate-x-1/2 overflow-hidden rounded-lg border bg-white shadow-lg group-hover:block"
               style={{ bottom: "calc(100% + 0.5rem)" }}
             >
               <img
