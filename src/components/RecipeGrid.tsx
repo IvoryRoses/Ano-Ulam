@@ -14,7 +14,6 @@ export default function RecipeGrid({ recipes, selected }: Props) {
       </p>
     );
   }
-
   return (
     <div className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-6 md:grid-cols-3">
       {recipes.map((meal) => (

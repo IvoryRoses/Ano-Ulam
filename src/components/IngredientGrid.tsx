@@ -18,7 +18,6 @@ export default function IngredientGrid({
           <h2 className="mb-3 text-lg font-semibold text-gray-700">
             {category.title}
           </h2>
-
           <div className="grid grid-cols-4 gap-2 sm:grid-cols-3 sm:gap-4 md:grid-cols-4">
             {category.items.map((ingredient) => (
               <label

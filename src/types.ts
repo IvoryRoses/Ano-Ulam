@@ -1,6 +1,8 @@
-export interface Meal {
+export type Meal = {
   id: number;
-  name: string;
+  title: string;
   ingredients: string[];
-  image: string;
-}
+  time?: string;
+  image?: string;
+  ytlink?: string;
+};

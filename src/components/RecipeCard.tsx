@@ -7,22 +7,25 @@ type Props = {
 
 export default function RecipeCard({ meal, selected }: Props) {
   return (
-    <div className="overflow-hidden rounded-xl bg-white shadow">
+    <div className="flex h-full flex-col overflow-hidden rounded-xl bg-white shadow">
       {meal.image && (
         <img
           src={meal.image}
-          alt={meal.name}
+          alt={meal.title}
           className="h-40 w-full object-cover"
         />
       )}
 
-      <div className="p-4">
-        <h3 className="mb-3 font-semibold">{meal.name}</h3>
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className="mb-2 font-semibold">{meal.title}</h3>
 
-        <div className="flex flex-wrap gap-2 text-sm">
+        {meal.time && (
+          <p className="mb-3 text-xs text-gray-500">⏱ {meal.time}</p>
+        )}
+
+        <div className="mb-4 flex flex-wrap gap-2 text-sm">
           {meal.ingredients.map((ingredient) => {
             const hasIngredient = selected.includes(ingredient);
-
             return (
               <span
                 key={ingredient}
@@ -37,6 +40,28 @@ export default function RecipeCard({ meal, selected }: Props) {
             );
           })}
         </div>
+        {meal.ytlink && (
+          <div className="group relative mt-1 w-full">
+            <a
+              href={meal.ytlink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block w-full rounded-lg bg-red-600 px-4 py-2 text-center text-sm font-medium text-white transition hover:bg-red-700"
+            >
+              Watch on YouTube
+            </a>
+            <div
+              className="absolue left-1/2 z-20 mb-2 hidden h-36 w-60 -translate-x-1/2 overflow-hidden rounded-lg border bg-white shadow-lg group-hover:block"
+              style={{ bottom: "calc(100% + 0.5rem)" }}
+            >
+              <img
+                src={`https://img.youtube.com/vi/${meal.ytlink.split("v=")[1]}/hqdefault.jpg`}
+                alt="YouTube thumbnail"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
