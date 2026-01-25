@@ -1,18 +1,22 @@
 import { useState, useRef } from "react";
 import type { Ingredient } from "../data/ingredient";
+import { useNavigate } from "react-router-dom";
 
 type Props = {
   categories: Ingredient[];
   selected: string[];
   onToggle: (ingredient: string) => void;
+  onRemove?: (ingredient: string) => void;
 };
 
 export default function IngredientGrid({
   categories,
   selected,
   onToggle,
+  onRemove,
 }: Props) {
   const [activeCategory, setActiveCategory] = useState<string>("All");
+  const navigate = useNavigate();
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const isDown = useRef(false);
@@ -44,42 +48,60 @@ export default function IngredientGrid({
 
   return (
     <>
-      {/* 🔹 TOP CATEGORY FILTER */}
-      <div
-        className="scrollbar-hide sticky top-0 z-10 mb-4 flex gap-2 overflow-x-auto bg-white py-2 active:cursor-grabbing"
-        ref={scrollRef}
-        onMouseDown={onMouseDown}
-        onMouseLeave={onMouseLeave}
-        onMouseUp={onMouseUp}
-        onMouseMove={onMouseMove}
-      >
-        <button
-          onClick={() => setActiveCategory("All")}
-          className={`whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium ${
-            activeCategory === "All"
-              ? "bg-blue-600 text-white"
-              : "hover:bg-gray-100"
-          }`}
+      <div className="sticky top-0 z-10 bg-white shadow-sm">
+        <div
+          className="scrollbar-hide mb-2 flex gap-2 overflow-x-auto py-2 active:cursor-grabbing"
+          ref={scrollRef}
+          onMouseDown={onMouseDown}
+          onMouseLeave={onMouseLeave}
+          onMouseUp={onMouseUp}
+          onMouseMove={onMouseMove}
         >
-          All
-        </button>
-
-        {categories.map((category) => (
           <button
-            key={category.title}
-            onClick={() => setActiveCategory(category.title)}
+            onClick={() => setActiveCategory("All")}
             className={`whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium ${
-              activeCategory === category.title
+              activeCategory === "All"
                 ? "bg-blue-600 text-white"
                 : "hover:bg-gray-100"
             }`}
           >
-            {category.title}
+            All
           </button>
-        ))}
+
+          {categories.map((category) => (
+            <button
+              key={category.title}
+              onClick={() => setActiveCategory(category.title)}
+              className={`whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium ${
+                activeCategory === category.title
+                  ? "bg-blue-600 text-white"
+                  : "hover:bg-gray-100"
+              }`}
+            >
+              {category.title}
+            </button>
+          ))}
+        </div>
+        {selected.length > 0 && (
+          <div className="mb-4 flex flex-wrap gap-2">
+            {selected.map((ing) => (
+              <div
+                key={ing}
+                className="flex items-center gap-1 rounded-full bg-blue-100 px-3 py-1 text-sm text-blue-800"
+              >
+                <span>{ing}</span>
+                <button
+                  onClick={() => (onRemove ? onRemove(ing) : onToggle(ing))}
+                  className="rounded-full px-1 hover:bg-blue-200"
+                >
+                  ×
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* 🔹 FILTERED CATEGORY SECTIONS */}
       {categories
         .filter(
           (category) =>
@@ -113,6 +135,13 @@ export default function IngredientGrid({
             </div>
           </div>
         ))}
+
+      <button
+        className="fixed bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-blue-600 px-6 py-3 text-white shadow-lg hover:bg-blue-700"
+        onClick={() => navigate(`/recipes?selected=${selected.join(",")}`)}
+      >
+        Find Recipes
+      </button>
     </>
   );
 }
